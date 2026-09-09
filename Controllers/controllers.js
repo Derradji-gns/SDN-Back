@@ -13,11 +13,21 @@ const getdevices = async (req, res)=> {
 }
 
 const healthCheck = async (req, res) => {
+  try {
+    // This creates real activity on MongoDB
+    await Device.findOne();
+
     res.status(200).json({
-    ok: true,
-    timestamp: new Date().toISOString(),
-  });
-}
+      ok: true,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (error) {
+    res.status(500).json({
+      ok: false,
+      error: error.message,
+    });
+  }
+};
 
 
 const InsertDevice = async (req, res) => {
