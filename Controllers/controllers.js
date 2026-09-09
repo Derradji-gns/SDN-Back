@@ -12,6 +12,13 @@ const getdevices = async (req, res)=> {
 
 }
 
+const healthCheck = async (req, res) => {
+    res.status(200).json({
+    ok: true,
+    timestamp: new Date().toISOString(),
+  });
+}
+
 
 const InsertDevice = async (req, res) => {
     const data = req.body;
@@ -55,5 +62,6 @@ module.exports = {
     InsertLink,
     getdevices,
     InsertDevice,
-    getNodes
+    getNodes,
+    healthCheck
 }

@@ -3,7 +3,7 @@ const express = require("express");
 const router = express.Router();
 const asyncWrapper = require('../wraper/wraper')
 
-const  {getLinks, InsertLink, getdevices, InsertDevice, getNodes}  = require('../Controllers/controllers');
+const  {getLinks, InsertLink, getdevices, InsertDevice, getNodes, healthCheck}  = require('../Controllers/controllers');
 
 
 router.route('/Devices')
@@ -15,6 +15,8 @@ router.route('/Links')
   .get(asyncWrapper(getLinks))
   .post(asyncWrapper(InsertLink))
 
+router.route('/health')
+  .get(asyncWrapper(healthCheck))
 
 router.route('/Topology')
  .get(asyncWrapper(getNodes))
